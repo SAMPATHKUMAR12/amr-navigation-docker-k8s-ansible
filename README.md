@@ -46,6 +46,12 @@ ROS2 packages for ROSbot XL and Nav2 stack
     ros2 launch rosbot_xl_gazebo simulation.launch.py
     ```
 
+## Launching SLAM Toolbox
+
+```bash
+    ros2 launch slam_toolbox online_async_launch.py slam_params_file:=./src/slam_toolbox_params.yaml use_sim_time:=true
+```
+
 3. **Mapping**
 
 4. **Localization**
