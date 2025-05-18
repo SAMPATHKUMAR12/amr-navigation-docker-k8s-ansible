@@ -138,7 +138,7 @@ def generate_launch_description():
 
     declare_camera_model_arg = DeclareLaunchArgument(
         "camera_model",
-        default_value="intel_realsense_d435",
+        default_value="None",
         description="Add camera model to the robot URDF",
         choices=[
             "None",
