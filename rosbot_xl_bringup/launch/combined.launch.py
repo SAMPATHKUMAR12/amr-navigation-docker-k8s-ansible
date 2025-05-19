@@ -110,7 +110,7 @@ def generate_launch_description():
     lidar_model = LaunchConfiguration("lidar_model")
     declare_lidar_model_arg = DeclareLaunchArgument(
         "lidar_model",
-        default_value="slamtec_rplidar_s1",
+        default_value="slamtec_lpx_t1",
         description="Add LiDAR model to the robot URDF",
         choices=[
             "None",
@@ -119,6 +119,7 @@ def generate_launch_description():
             "slamtec_rplidar_s1",
             "slamtec_rplidar_s2",
             "slamtec_rplidar_s3",
+            "slamtec_lpx_t1",
             "velodyne_puck",
         ],
     )
