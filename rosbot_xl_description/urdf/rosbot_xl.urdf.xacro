@@ -78,6 +78,15 @@
       xyz="${lidar_xyz}"
       rpy="${lidar_rpy}" />
   </xacro:if>
+  
+  <xacro:if value="${lidar_model == 'slamtec_lpx_t1'}">
+    <xacro:include filename="$(find ros_components_description)/urdf/slamtec_lpx_t1.urdf.xacro"
+      ns="lidar" />
+    <xacro:lidar.slamtec_lpx_t1
+      parent_link="${lidar_parent_link}"
+      xyz="${lidar_xyz}"
+      rpy="${lidar_rpy}" />
+  </xacro:if>
 
   <xacro:if value="${lidar_model == 'velodyne_puck'}">
     <xacro:include filename="$(find ros_components_description)/urdf/velodyne_puck.urdf.xacro"
