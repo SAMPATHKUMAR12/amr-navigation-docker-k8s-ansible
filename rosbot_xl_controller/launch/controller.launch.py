@@ -150,6 +150,7 @@ def generate_launch_description():
             "slamtec_rplidar_s1",
             "slamtec_rplidar_s2",
             "slamtec_rplidar_s3",
+            "slamtec_lpx_t1",
             "velodyne_puck",
         ],
     )
