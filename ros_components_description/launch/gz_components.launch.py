@@ -72,6 +72,7 @@ def get_launch_descriptions_from_yaml_node(
         "LDR14": "ouster_os",
         "LDR15": "ouster_os",
         "LDR20": "velodyne",
+        "LDR21": "slamtec_rplidar",
         "CAM01": "orbbec_astra",
         "CAM03": "stereolabs_zed",
         "CAM04": "stereolabs_zed",

@@ -140,6 +140,25 @@
           device_namespace="${device_namespace}"
         />
       </xacro:if>
+      
+      
+      <xacro:if value="${type == 'LDR21'}">
+	<xacro:include
+	  filename="$(find ros_components_description)/urdf/slamtec_lpx_t1.urdf.xacro"
+	  ns="lidar"
+	/>
+
+	<xacro:lidar.slamtec_lpx_t1
+	  parent_link="${parent_link}"
+	  xyz="${xyz}"
+	  rpy="${rpy}"
+	  namespace="${ns}"
+	  device_namespace="${device_namespace}"
+	/>
+      </xacro:if>
+
+      
+      
 
       <xacro:if value="${type == 'MAN01'}">
         <xacro:include

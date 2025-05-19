@@ -35,6 +35,7 @@ components_types_with_names = {
     "LDR14": ["ouster_os1_64", "os_lidar", "os_lidar", "ouster_os1_64_sensor"],
     "LDR15": ["ouster_os1_128", "os_lidar", "os_lidar", "ouster_os1_128_sensor"],
     "LDR20": ["velodyne_puck", "velodyne", "velodyne", "velodyne_puck_sensor"],
+    "LDR21": ["slamtec_lpx_t1", "laser", "laser", "slamtec_lpx_t1_sensor"],
     "CAM01": ["orbbec_astra", "link", "link", "orbbec_astra_color"],
     "CAM03": ["zed2", "center", "center_optical_frame", "stereolabs_zed_depth"],
     "CAM04": ["zed2i", "center", "center_optical_frame", "stereolabs_zed_depth"],
