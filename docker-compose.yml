@@ -67,3 +67,19 @@ services:
     command: /bin/bash -c "source /ros2_ws/install/setup.bash && ros2 launch nav2_bringup_custom rviz_launch.py use_sim_time:=true"
     depends_on:
       - rosbot-xl-gazebo
+
+
+  send-goal:
+    image: my-custom-rosbot-xl
+    network_mode: host
+    ipc: host
+    environment:
+      - RMW_IMPLEMENTATION
+    depends_on:
+      - nav2-stack
+    command: >
+      /bin/bash -c "sleep 10 &&
+      ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose
+      '{pose: {header: {frame_id: \"map\"},
+      pose: {position: {x: 5.0, y: 8, z: 0.0},
+      orientation: {w: 1.0}}}}'"
