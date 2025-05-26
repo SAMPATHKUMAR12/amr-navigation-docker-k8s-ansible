@@ -3,7 +3,7 @@ version: "3.8"
 services:
 
   rosbot-xl-gazebo:
-    image: my-custom-rosbot-xl
+    image: sampathrp/rosbot_xl_amr:gazebo #my-custom-rosbot-xl
     runtime: nvidia
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
