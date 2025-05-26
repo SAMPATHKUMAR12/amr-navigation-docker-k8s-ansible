@@ -2,7 +2,7 @@
 
 ROS2 packages for ROSbot XL and Nav2 stack
 
-## Build and run Rosbot XL Robot
+## Build and run on Rosbot XL Robot
 
 1. **Build the package**
 
