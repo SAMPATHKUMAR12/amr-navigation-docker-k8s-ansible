@@ -1,0 +1,87 @@
+services:
+
+  rosbot-xl:
+    image: my-custom-rosbot-xl
+    command: ros2 launch rosbot_xl_bringup bringup.launch.py
+
+  microros:
+    image: my-custom-rosbot-xl
+    ports:
+      - 8888:8888/udp
+    command: ros2 run micro_ros_agent micro_ros_agent udp4 --port 8888
+
+  teleop:
+    image: my-custom-rosbot-xl
+    network_mode: host
+    ipc: host
+    stdin_open: true
+    tty: true
+    environment:
+      - RMW_IMPLEMENTATION
+    command: ros2 run teleop_twist_keyboard teleop_twist_keyboard 
+
+
+  rviz:
+    image: my-custom-rosbot-xl
+    #runtime: nvidia
+    container_name: rviz
+    network_mode: host
+    ipc: host
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    environment:
+      - DISPLAY=${DISPLAY:?err}
+    command: /bin/bash -c "source /ros2_ws/install/setup.bash && ros2 launch nav2_bringup_custom rviz_launch.py use_sim_time:=false"
+    depends_on:
+      - rosbot-xl
+
+
+  lidar:
+    image: my-custom-rosbot-xl
+    container_name: lidar
+    network_mode: host
+    ipc: host
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    environment:
+      - DISPLAY=${DISPLAY:?err}
+    command: ros2 launch sllidar_ros2 view_sllidar_t1_launch.py
+
+
+  slamtoolbox:
+    image: my-custom-rosbot-xl
+    network_mode: host
+    ipc: host
+    volumes:
+      - ./slam_toolbox_params.yaml:/slam_toolbox_params.yaml
+    environment:
+      - RMW_IMPLEMENTATION
+    command: ros2 launch slam_toolbox online_async_launch.py slam_params_file:=./slam_toolbox_params.yaml use_sim_time:=false
+    depends_on:
+      - rosbot-xl
+
+
+  nav2-stack:
+    image: my-custom-rosbot-xl
+    network_mode: host
+    ipc: host
+    environment:
+      - RMW_IMPLEMENTATION
+    command: ros2 launch nav2_bringup_custom navigation_launch.py map:=$HOME/ros_ws/my_map.yaml use_sim_time:=false
+    depends_on:
+      - rosbot-xl
+
+  # send-goal:
+  #   image: my-custom-rosbot-xl
+  #   network_mode: host
+  #   ipc: host
+  #   environment:
+  #     - RMW_IMPLEMENTATION
+  #   depends_on:
+  #     - nav2-stack
+  #   command: >
+  #     /bin/bash -c "sleep 10 &&
+  #     ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose
+  #     '{pose: {header: {frame_id: \"map\"},
+  #     pose: {position: {x: 5.0, y: 8, z: 0.0},
+  #     orientation: {w: 1.0}}}}'"
