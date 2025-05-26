@@ -18,7 +18,7 @@ services:
 
 
   teleop:
-    image: my-custom-rosbot-xl
+    image: sampathrp/rosbot_xl_amr:gazebo  #my-custom-rosbot-xl
     network_mode: host
     ipc: host
     environment:
@@ -27,7 +27,7 @@ services:
 
 
   slamtoolbox:
-    image: my-custom-rosbot-xl
+    image: sampathrp/rosbot_xl_amr:gazebo  #my-custom-rosbot-xl
     network_mode: host
     ipc: host
     volumes:
@@ -40,7 +40,7 @@ services:
 
 
   nav2-stack:
-    image: my-custom-rosbot-xl
+    image: sampathrp/rosbot_xl_amr:gazebo #my-custom-rosbot-xl
     network_mode: host
     ipc: host
     environment:
@@ -51,7 +51,7 @@ services:
 
 
   rviz:
-    image: my-custom-rosbot-xl
+    image: sampathrp/rosbot_xl_amr:gazebo  #my-custom-rosbot-xl
     runtime: nvidia
     container_name: rviz
     network_mode: host
@@ -70,7 +70,7 @@ services:
 
 
   send-goal:
-    image: my-custom-rosbot-xl
+    image: sampathrp/rosbot_xl_amr:gazebo  #my-custom-rosbot-xl
     network_mode: host
     ipc: host
     environment:
