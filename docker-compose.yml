@@ -1,17 +1,17 @@
 services:
 
   rosbot-xl:
-    image: my-custom-rosbot-xl
+    image: sampathrp/rosbot_xl_amr:hardware       #my-custom-rosbot-xl
     command: ros2 launch rosbot_xl_bringup bringup.launch.py
 
   microros:
-    image: my-custom-rosbot-xl
+    image: sampathrp/rosbot_xl_amr:hardware      #my-custom-rosbot-xl
     ports:
       - 8888:8888/udp
     command: ros2 run micro_ros_agent micro_ros_agent udp4 --port 8888
 
   teleop:
-    image: my-custom-rosbot-xl
+    image: sampathrp/rosbot_xl_amr:hardware    #my-custom-rosbot-xl
     network_mode: host
     ipc: host
     stdin_open: true
@@ -22,7 +22,7 @@ services:
 
 
   rviz:
-    image: my-custom-rosbot-xl
+    image: sampathrp/rosbot_xl_amr:hardware    #my-custom-rosbot-xl
     #runtime: nvidia
     container_name: rviz
     network_mode: host
@@ -37,7 +37,7 @@ services:
 
 
   lidar:
-    image: my-custom-rosbot-xl
+    image: sampathrp/rosbot_xl_amr:hardware   #my-custom-rosbot-xl
     container_name: lidar
     network_mode: host
     ipc: host
@@ -49,7 +49,7 @@ services:
 
 
   slamtoolbox:
-    image: my-custom-rosbot-xl
+    image: sampathrp/rosbot_xl_amr:hardware      #my-custom-rosbot-xl
     network_mode: host
     ipc: host
     volumes:
@@ -62,7 +62,7 @@ services:
 
 
   nav2-stack:
-    image: my-custom-rosbot-xl
+    image: sampathrp/rosbot_xl_amr:hardware      #my-custom-rosbot-xl
     network_mode: host
     ipc: host
     environment:
@@ -72,7 +72,7 @@ services:
       - rosbot-xl
 
   # send-goal:
-  #   image: my-custom-rosbot-xl
+  #   image: sampathrp/rosbot_xl_amr:hardware       #my-custom-rosbot-xl
   #   network_mode: host
   #   ipc: host
   #   environment:
