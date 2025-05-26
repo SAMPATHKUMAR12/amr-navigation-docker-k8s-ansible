@@ -1,2 +1,43 @@
-# amr_navigation_rp
-# amr_navigation_rp
+# AMR Navigation:
+
+ROS2 packages for ROSbot XL and Nav2 stack
+
+## Build and run Rosbot XL Robot
+
+1. **Build the package**
+
+    ```bash
+    colcon build --symlink-install
+    source install/setup.bash
+    ```
+
+2. **Running**
+
+    ```bash
+    ros2 launch rosbot_xl_bringup bringup.launch.py
+    ```
+
+
+3. **Start Lidar**
+
+    ```bash
+    ros2 launch sllidar_ros2 view_sllidar_t1_launch.py
+    ```
+
+4. **Launching SLAM Toolbox**
+
+    ```bash
+    ros2 launch slam_toolbox online_sync_launch.py slam_params_file:=./src/slam_toolbox_params.yaml
+    ```
+
+5. **Navigation**
+    
+    ```bash
+    ros2 launch nav2_bringup_custom navigation_launch.py map:=$HOME/ros_ws/my_map.yaml
+    ```
+
+6. **RVIZ**
+   
+    ```bash
+    ros2 launch nav2_bringup_custom rviz_launch.py
+    ```
