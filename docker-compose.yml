@@ -1,13 +1,13 @@
 services:
 
   rosbot-xl:
-    image: my-custom-rosbot-xl-hardware
+    image: my-custom
     command: ros2 launch rosbot_xl_bringup bringup.launch.py
 
 
 
   microros:
-    image: my-custom-rosbot-xl-hardware
+    image: my-custom
     ports:
       - 8888:8888/udp
     command: ros2 run micro_ros_agent micro_ros_agent udp4 --port 8888
@@ -15,22 +15,14 @@ services:
 
 
   lidar:
-    image: my-custom-rosbot-xl-hardware
+    image: my-custom
     container_name: lidar
-    network_mode: host
-    ipc: host
-    volumes:
-      - /tmp/.X11-unix:/tmp/.X11-unix
-    environment:
-      - DISPLAY=${DISPLAY:?err}
     command: /bin/bash -c "ros2 launch sllidar_ros2 view_sllidar_t1_launch.py"
 
 
 
   slamtoolbox:
-    image: my-custom-rosbot-xl-hardware
-    network_mode: host
-    ipc: host
+    image: my-custom
     command: >
       /bin/bash -c "sleep 20 && ros2 launch slam_toolbox online_sync_launch.py slam_params_file:=./slam_toolbox_params.yaml"
     depends_on:
@@ -40,32 +32,29 @@ services:
 
 
 
-  rviz:
-    image: sampathrp/rosbot_xl_amr:hardware    #my-custom-rosbot-xl
-    # runtime: nvidia
-    container_name: rviz1
-    network_mode: host
-    ipc: host
-    volumes:
-      - /tmp/.X11-unix:/tmp/.X11-unix
-    environment:
-      - DISPLAY=${DISPLAY:?err}
-    command: /bin/bash -c "sleep 20 && ros2 launch nav2_bringup_custom rviz_launch.py use_sim_time:=false"
-    depends_on:
-      - rosbot-xl
-
-
   nav2-stack:
     image: sampathrp/rosbot_xl_amr:hardware
-    network_mode: host
-    ipc: host
-    environment:
-      - RMW_IMPLEMENTATION
     command: /bin/bash -c "sleep 20 && ros2 launch nav2_bringup_custom navigation_launch.py"
     depends_on:
       - rosbot-xl
-      - lidar
       - slamtoolbox
+
+
+
+  # rviz:
+  #   image: my-custom
+  #   # runtime: nvidia
+  #   container_name: rviz1
+  #   network_mode: host
+  #   ipc: host
+  #   volumes:
+  #     - /tmp/.X11-unix:/tmp/.X11-unix
+  #   environment:
+  #     - DISPLAY=${DISPLAY:?err}
+  #   command: /bin/bash -c "sleep 20 && ros2 launch nav2_bringup_custom rviz_launch.py use_sim_time:=false"
+  #   depends_on:
+  #     - rosbot-xl
+
 
   # send-goal:
   #   image: my-custom-rosbot-xl
