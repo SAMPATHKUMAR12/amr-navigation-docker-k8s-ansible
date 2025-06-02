@@ -5,17 +5,19 @@
 ## SSH Script Based Deployment Approach
 
 1. **Deployment script** :
-   Deploys ROS2 containers to the AMR: 
+   Deploys ROS2 containers to the AMR
    
     ```bash
     ./ssh_script_amr_deploy.sh
     ```
 
+   run rviz on the robot using remote desktop server access
+   
     ```bash
-    ros2 launch nav2_bringup_custom rviz_launch.py                 # run rviz on the robot using remote desktop server access
+    ros2 launch nav2_bringup_custom rviz_launch.py                 
     ```
 3. **Cleanup script**
-   Removes running ROS2 containers on the AMR:
+   Removes running ROS2 containers on the AMR
 
     ```bash
     ./ssh_script_amr_cleanup.sh
@@ -26,7 +28,7 @@
 
 1. **Deployment script**
    
-   Deploys ROS2 containers to the AMR:
+   Deploys ROS2 containers to the AMR
    
     ```bash
     ansible-playbook -i hosts.ini ansible_amr_deploy.yml
@@ -38,7 +40,7 @@
 
 3. **Cleanup script**
    
-   Removes running ROS2 containers on the AMR:
+   Removes running ROS2 containers on the AMR
    
     ```bash
     ansible-playbook -i hosts.ini ansible_amr_cleanup.yml
