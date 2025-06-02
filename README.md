@@ -2,7 +2,7 @@
 ---
 
 
-## SSH script Deployment approach
+## SSH Script Based Deployment Approach
 
 1. **Deployment script**
    
@@ -19,7 +19,7 @@
     ```
 ---
 
-## Ansible script Deployment approach
+## Ansible Script Based Deployment Approach
 
 1. **Deployment script**
    
@@ -37,7 +37,7 @@
 ---
 
 
-## Build and run on Rosbot XL Robot
+## Manual Build And Run Directly on Rosbot XL Robot
 
 1. **Build the package**
 
