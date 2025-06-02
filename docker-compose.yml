@@ -55,15 +55,17 @@ services:
       - rosbot-xl
 
 
-  # nav2-stack:
-  #   image: sampathrp/rosbot_xl_amr:hardware
-  #   network_mode: host
-  #   ipc: host
-  #   environment:
-  #     - RMW_IMPLEMENTATION
-  #   command: ros2 launch nav2_bringup_custom navigation_launch.py
-  #   depends_on:
-  #     - rosbot-xl
+  nav2-stack:
+    image: sampathrp/rosbot_xl_amr:hardware
+    network_mode: host
+    ipc: host
+    environment:
+      - RMW_IMPLEMENTATION
+    command: /bin/bash -c "sleep 20 && ros2 launch nav2_bringup_custom navigation_launch.py"
+    depends_on:
+      - rosbot-xl
+      - lidar
+      - slamtoolbox
 
   # send-goal:
   #   image: my-custom-rosbot-xl
