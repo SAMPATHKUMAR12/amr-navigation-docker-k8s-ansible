@@ -1,0 +1,16 @@
+---
+- name: Remove all running Docker containers on AMR
+  hosts: amr
+  become: false
+  tasks:
+
+    - name: Stop and remove all running containers
+      shell: |
+        CONTAINERS=$(docker ps -q)
+        if [ -n "$CONTAINERS" ]; then
+          docker rm -f $CONTAINERS
+        else
+          echo "No running containers to remove"
+        fi
+      args:
+        executable: /bin/bash
