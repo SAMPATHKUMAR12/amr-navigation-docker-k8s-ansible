@@ -16,7 +16,7 @@
     ```bash
     ros2 launch nav2_bringup_custom rviz_launch.py                 
     ```
-3. **Cleanup script**
+3. **Cleanup script**:
    Removes running ROS2 containers on the AMR
 
     ```bash
@@ -40,7 +40,7 @@
     ros2 launch nav2_bringup_custom rviz_launch.py                
     ```
 
-3. **Cleanup script**
+3. **Cleanup script**:
    
    Removes running ROS2 containers on the AMR
    
