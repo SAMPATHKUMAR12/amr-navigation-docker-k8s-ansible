@@ -1,28 +1,25 @@
 services:
 
   rosbot-xl:
-    image: my-custom
+    image: sampathrp/rosbot_xl_amr:1
     command: ros2 launch rosbot_xl_bringup bringup.launch.py
 
 
-
   microros:
-    image: my-custom
+    image: sampathrp/rosbot_xl_amr:1
     ports:
       - 8888:8888/udp
     command: ros2 run micro_ros_agent micro_ros_agent udp4 --port 8888
 
 
-
   lidar:
-    image: my-custom
+    image: sampathrp/rosbot_xl_amr:1
     container_name: lidar
     command: /bin/bash -c "ros2 launch sllidar_ros2 view_sllidar_t1_launch.py"
 
 
-
   slamtoolbox:
-    image: my-custom
+    image: sampathrp/rosbot_xl_amr:1
     command: >
       /bin/bash -c "sleep 20 && ros2 launch slam_toolbox online_sync_launch.py slam_params_file:=./slam_toolbox_params.yaml"
     depends_on:
@@ -31,9 +28,8 @@ services:
       - lidar
 
 
-
   nav2-stack:
-    image: sampathrp/rosbot_xl_amr:hardware
+    image: sampathrp/rosbot_xl_amr:1
     command: /bin/bash -c "sleep 20 && ros2 launch nav2_bringup_custom navigation_launch.py"
     depends_on:
       - rosbot-xl
@@ -42,7 +38,7 @@ services:
 
 
   # rviz:
-  #   image: my-custom
+  #   image: sampathrp/rosbot_xl_amr:1
   #   # runtime: nvidia
   #   container_name: rviz1
   #   network_mode: host
@@ -57,7 +53,7 @@ services:
 
 
   # send-goal:
-  #   image: my-custom-rosbot-xl
+  #   image: sampathrp/rosbot_xl_amr:1
   #   network_mode: host
   #   ipc: host
   #   environment:
