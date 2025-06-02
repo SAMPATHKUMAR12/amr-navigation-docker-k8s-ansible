@@ -11,7 +11,7 @@
     ./ssh_script_amr_deploy.sh
     ```
 
-   run rviz on the robot using remote desktop server access
+   Run RVIZ on the robot directly using remote desktop server access
    
     ```bash
     ros2 launch nav2_bringup_custom rviz_launch.py                 
@@ -34,8 +34,10 @@
     ansible-playbook -i hosts.ini ansible_amr_deploy.yml
     ```
 
+   Run RVIZ on the robot directly using remote desktop server access
+
     ```bash
-    ros2 launch nav2_bringup_custom rviz_launch.py                 # run rviz on the robot using remote desktop server access
+    ros2 launch nav2_bringup_custom rviz_launch.py                
     ```
 
 3. **Cleanup script**
