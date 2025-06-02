@@ -1,5 +1,4 @@
-# Rosbot-XL: AMR Navigation:
----
+# Rosbot-XL: AMR Navigation
 
 
 ## SSH Script Based Deployment Approach
