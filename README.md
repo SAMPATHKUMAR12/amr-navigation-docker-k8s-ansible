@@ -51,7 +51,7 @@ ROS2 packages for ROSbot XL and Nav2 stack
     ```
 
     ```bash
-    ros2 launch nav2_bringup_custom rviz_launch.py
+    ros2 launch nav2_bringup_custom rviz_launch.py                 # run rviz on the robot using remote desktop server access
     ```
 2. **Cleanup script**
     ```bash
@@ -63,13 +63,13 @@ ROS2 packages for ROSbot XL and Nav2 stack
 1. **Deployment script**
    
     ```bash
-    ansible-playbook -i hosts.ini ansible_deploy_amr.yml
+    ansible-playbook -i hosts.ini ansible_amr_deploy.yml
     ```
 
     ```bash
-    ros2 launch nav2_bringup_custom rviz_launch.py
+    ros2 launch nav2_bringup_custom rviz_launch.py                 # run rviz on the robot using remote desktop server access
     ```
-2. **Cleanup script**
+3. **Cleanup script**
     ```bash
-    ansible-playbook -i hosts.ini ansible_cleanup_amr.yml
+    ansible-playbook -i hosts.ini ansible_amr_cleanup.yml
     ```
