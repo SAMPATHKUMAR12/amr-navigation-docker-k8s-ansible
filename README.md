@@ -1,22 +1,23 @@
-# Rosbot-XL: AMR Navigation
+# Rosbot-XL: Autonomous Mobile Robot (AMR) Navigation
 
 
 ## SSH Script Based Deployment Approach
 
-1. **Deployment script** :
-   Deploys ROS2 containers to the AMR
+1. **Deploy Containers to the AMR** :
+   Use the following script to deploy ROS 2 containers to the AMR
    
     ```bash
     ./ssh_script_amr_deploy.sh
     ```
 
-   Run RVIZ on the robot directly using remote desktop server access
+   Launch RVIZ (via Remote Desktop) to visualize and interact with the robot’s environment
    
     ```bash
     ros2 launch nav2_bringup_custom rviz_launch.py                 
     ```
-3. **Cleanup script**:
-   Removes running ROS2 containers on the AMR
+    
+3. **Clean Up Containers on the AMR**:
+   This script stops and removes all running ROS 2 containers:
 
     ```bash
     ./ssh_script_amr_cleanup.sh
@@ -27,21 +28,21 @@
 
 1. **Deployment script**
    
-   Deploys ROS2 containers to the AMR
+   Use this command to deploy ROS 2 containers to the AMR using Ansible:
    
     ```bash
     ansible-playbook -i hosts.ini ansible_amr_deploy.yml
     ```
 
-   Run RVIZ on the robot directly using remote desktop server access
+   Launch RVIZ (via Remote Desktop) to visualize and interact with the robot’s environment
 
     ```bash
     ros2 launch nav2_bringup_custom rviz_launch.py                
     ```
 
-3. **Cleanup script**:
+3. **Clean Up Containers on the AMR**:
    
-   Removes running ROS2 containers on the AMR
+   This script stops and removes all running ROS 2 containers:
    
     ```bash
     ansible-playbook -i hosts.ini ansible_amr_cleanup.yml
@@ -49,42 +50,48 @@
 ---
 
 
-## Manual Build And Run Directly on Rosbot XL Robot
+## Manual Build and Execution on Rosbot-XL
 
-1. **Build the package**
+1. **Build the ROS 2 Workspace**:
+    Compile the workspace on the robot
 
     ```bash
     colcon build --symlink-install
     source install/setup.bash
     ```
 
-2. **Running**
+2. **Start the Robot Bringup**:
+    Launch the main bringup file to initialize the robot
 
     ```bash
     ros2 launch rosbot_xl_bringup bringup.launch.py
     ```
 
 
-3. **Start Lidar**
+3. **Start the LiDAR Driver**:
+    Launch the SLLiDAR sensor
 
     ```bash
     ros2 launch sllidar_ros2 view_sllidar_t1_launch.py
     ```
 
-4. **Launching SLAM Toolbox**
+4. **Run SLAM Toolbox**:
+    Launch online SLAM for real-time mapping
 
     ```bash
     ros2 launch slam_toolbox online_sync_launch.py slam_params_file:=./src/slam_toolbox_params.yaml
     ```
 
-5. **Navigation**
-    
+5. **Start the Navigation Stack**:
+    Begin autonomous navigation
+
     ```bash
     ros2 launch nav2_bringup_custom navigation_launch.py map:=$HOME/ros_ws/my_map.yaml
     ```
 
-6. **RVIZ**
-   
+6. **Visualize with RVIZ**:
+   Open RVIZ for monitoring and control
+
     ```bash
     ros2 launch nav2_bringup_custom rviz_launch.py
     ```
