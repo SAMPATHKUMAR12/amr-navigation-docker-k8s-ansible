@@ -1,0 +1,34 @@
+---
+- name: Deploy Docker containers on AMR
+  hosts: amr
+  become: false
+  tasks:
+
+    - name: Copy docker-compose.yml to AMR
+      ansible.builtin.copy:
+        src: ./docker-compose.yml
+        dest: /home/husarion/docker-compose.yml
+        owner: husarion
+        mode: '0644'
+
+
+    - name: Stop all running containers
+      shell: |
+        CONTAINERS=$(docker ps -aq)
+        if [ -n "$CONTAINERS" ]; then
+          docker rm -f $CONTAINERS
+        fi
+      args:
+        executable: /bin/bash
+
+
+
+    - name: Pull latest images
+      ansible.builtin.shell: docker compose pull
+      args:
+        chdir: /home/husarion/
+
+    - name: Start containers
+      ansible.builtin.shell: docker compose up -d
+      args:
+        chdir: /home/husarion/
