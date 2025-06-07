@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: microros
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: microros
+  template:
+    metadata:
+      labels:
+        app: microros
+    spec:
+      containers:
+      - name: microros
+        image: sampathrp/rosbot_xl_amr:1
+        command: ["ros2", "run", "micro_ros_agent", "micro_ros_agent", "udp4", "--port", "8888"]
+        ports:
+        - containerPort: 8888
+          protocol: UDP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: microros-service
+spec:
+  selector:
+    app: microros
+  ports:
+    - name: microros
+      port: 8888
+      protocol: UDP
+      targetPort: 8888
+  type: ClusterIP

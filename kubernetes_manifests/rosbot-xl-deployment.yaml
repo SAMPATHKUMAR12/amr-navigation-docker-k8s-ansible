@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rosbot-xl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rosbot-xl
+  template:
+    metadata:
+      labels:
+        app: rosbot-xl
+    spec:
+      containers:
+      - name: rosbot-xl
+        image: sampathrp/rosbot_xl_amr:1
+        command: ["ros2", "launch", "rosbot_xl_bringup", "bringup.launch.py"]

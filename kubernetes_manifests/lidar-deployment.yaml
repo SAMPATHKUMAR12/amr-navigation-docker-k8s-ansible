@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lidar
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lidar
+  template:
+    metadata:
+      labels:
+        app: lidar
+    spec:
+      containers:
+      - name: lidar
+        image: sampathrp/rosbot_xl_amr:1
+        command: ["/bin/bash", "-c", "ros2 launch sllidar_ros2 view_sllidar_t1_launch.py"]
