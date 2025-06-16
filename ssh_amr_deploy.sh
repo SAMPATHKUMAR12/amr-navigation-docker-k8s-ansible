@@ -6,6 +6,7 @@ DEPLOY_DIR="/home/husarion/"
 
 # Copy docker-compose.yml file to AMR
 scp -r ./docker-compose.yml $USER@$AMR_IP:$DEPLOY_DIR
+scp -r ./multiple_points.py $USER@$AMR_IP:$DEPLOY_DIR
 
 # SSH into AMR and deploy the containers
 ssh $USER@$AMR_IP << 'EOF'

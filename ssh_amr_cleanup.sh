@@ -3,7 +3,7 @@
 AMR_IP="172.20.10.3"
 USER="husarion"
 
-ssh $USER@$AMR_IP << 'EOF'
+ssh $USER@$AMR_IP << EOF
     echo "Stopping all running containers..."
     docker compose down
 

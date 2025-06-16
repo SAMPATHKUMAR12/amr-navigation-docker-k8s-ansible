@@ -3,14 +3,13 @@
   hosts: amr
   become: false
   tasks:
-
+  
     - name: Copy docker-compose.yml to AMR
       ansible.builtin.copy:
         src: ./docker-compose.yml
         dest: /home/husarion/docker-compose.yml
         owner: husarion
         mode: '0644'
-
 
     - name: Stop all running containers
       shell: |
@@ -20,8 +19,6 @@
         fi
       args:
         executable: /bin/bash
-
-
 
     - name: Pull latest images
       ansible.builtin.shell: docker compose pull

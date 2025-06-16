@@ -4,19 +4,16 @@ services:
     image: sampathrp/rosbot_xl_amr:1
     command: ros2 launch rosbot_xl_bringup bringup.launch.py
 
-
   microros:
     image: sampathrp/rosbot_xl_amr:1
     ports:
       - 8888:8888/udp
     command: ros2 run micro_ros_agent micro_ros_agent udp4 --port 8888
 
-
   lidar:
     image: sampathrp/rosbot_xl_amr:1
     container_name: lidar
     command: /bin/bash -c "ros2 launch sllidar_ros2 view_sllidar_t1_launch.py"
-
 
   slamtoolbox:
     image: sampathrp/rosbot_xl_amr:1
@@ -27,7 +24,6 @@ services:
       - microros
       - lidar
 
-
   nav2-stack:
     image: sampathrp/rosbot_xl_amr:1
     command: /bin/bash -c "sleep 20 && ros2 launch nav2_bringup_custom navigation_launch.py"
@@ -35,34 +31,15 @@ services:
       - rosbot-xl
       - slamtoolbox
 
-
-
-  # rviz:
-  #   image: sampathrp/rosbot_xl_amr:1
-  #   # runtime: nvidia
-  #   container_name: rviz1
-  #   network_mode: host
-  #   ipc: host
-  #   volumes:
-  #     - /tmp/.X11-unix:/tmp/.X11-unix
-  #   environment:
-  #     - DISPLAY=${DISPLAY:?err}
-  #   command: /bin/bash -c "sleep 20 && ros2 launch nav2_bringup_custom rviz_launch.py use_sim_time:=false"
-  #   depends_on:
-  #     - rosbot-xl
-
-
   # send-goal:
   #   image: sampathrp/rosbot_xl_amr:1
-  #   network_mode: host
-  #   ipc: host
-  #   environment:
-  #     - RMW_IMPLEMENTATION
+  #   volumes:
+  #     - ./multiple_points.py:/home/husarion/multiple_points.py
+  #   working_dir: /home/husarion
+  #   command:  python3 multiple_points.py
   #   depends_on:
   #     - nav2-stack
-  #   command: >
-  #     /bin/bash -c "sleep 10 &&
-  #     ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose
-  #     '{pose: {header: {frame_id: \"map\"},
-  #     pose: {position: {x: 5.0, y: 8, z: 0.0},
-  #     orientation: {w: 1.0}}}}'"
+  #     - rosbot-xl
+  #     - microros
+  #     - slamtoolbox
+  #     - lidar
