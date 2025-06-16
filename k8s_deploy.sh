@@ -2,33 +2,34 @@
 
 AMR_IP="172.20.10.3"
 USER="husarion"
-DEPLOY_DIR="/home/husarion/k8s-deploy"
-SUDO_PASS="husarion"
+DEPLOY_DIR="/home/husarion"
+SUDO_PASSWORD="husarion"  
 
-echo "Copying Kubernetes manifests to $AMR_IP..."
-scp -r ./kubernetes_manifests $USER@$AMR_IP:$DEPLOY_DIR
+# Create deployment directory on AMR
+ssh $USER@$AMR_IP "mkdir -p $DEPLOY_DIR"
 
-ssh -tt $USER@$AMR_IP << EOF
+# Copy Kubernetes YAML files to AMR
+scp -r kubernetes_files.yml $USER@$AMR_IP:$DEPLOY_DIR/
+scp -r multiple_points.py $USER@$AMR_IP:$DEPLOY_DIR/
+
+
+# SSH into AMR and deploy
+ssh $USER@$AMR_IP << EOF
     set -e
 
-    cd $DEPLOY_DIR/kubernetes_manifests
+    cd /home/husarion
 
-    echo "$SUDO_PASS" | sudo -S k3s kubectl delete -f . --ignore-not-found
+    echo "Deleting Kubernetes resources..."
+    echo "$SUDO_PASSWORD" | sudo -S KUBECONFIG=/etc/rancher/k3s/k3s.yaml kubectl delete -f kubernetes_files.yml --ignore-not-found
 
-    # Force delete pods stuck terminating (optional but useful)
-    stuck_pods=\$(sudo k3s kubectl get pods -A --field-selector=status.phase=Terminating -o jsonpath='{range .items[*]}{.metadata.namespace}{" "}{.metadata.name}{"\\n"}{end}')
-    if [ -n "\$stuck_pods" ]; then
-      echo "Force deleting stuck pods..."
-      while read -r ns pod; do
-        echo "$SUDO_PASS" | sudo -S k3s kubectl delete pod "\$pod" -n "\$ns" --grace-period=0 --force || true
-      done <<< "\$stuck_pods"
-    fi
+    echo "Removing ALL Docker containers..."
+    docker rm -f \$(docker ps -aq) 2>/dev/null || true
 
-    sleep 10  # Wait for resources to settle
+    echo "Applying Kubernetes manifests..."
+    echo "$SUDO_PASSWORD" | sudo -S KUBECONFIG=/etc/rancher/k3s/k3s.yaml kubectl apply -f kubernetes_files.yml
 
-    echo "$SUDO_PASS" | sudo -S k3s kubectl apply -f .
-
-    echo "$SUDO_PASS" | sudo -S k3s kubectl get pods -A
+    echo "Deployment complete. Current status:"
+    echo "$SUDO_PASSWORD" | sudo -S KUBECONFIG=/etc/rancher/k3s/k3s.yaml kubectl get all
 EOF
 
 echo "Kubernetes deployment complete!"

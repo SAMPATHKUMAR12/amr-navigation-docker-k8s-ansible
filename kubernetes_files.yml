@@ -1,0 +1,149 @@
+# -------- combined rosbot-xl + microros deployment --------
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rosbot-xl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rosbot-xl
+  template:
+    metadata:
+      labels:
+        app: rosbot-xl
+    spec:
+      hostNetwork: true
+      containers:
+        - name: microros
+          image: sampathrp/rosbot_xl_amr:1
+          command:
+            - /bin/bash
+            - -c
+            - |
+              source install/setup.bash && \
+              ros2 run micro_ros_agent micro_ros_agent udp4 --port 8888
+          ports:
+            - containerPort: 8888
+              protocol: UDP
+          securityContext:
+            privileged: true
+
+        - name: rosbot-xl
+          image: sampathrp/rosbot_xl_amr:1
+          command:
+            - /bin/bash
+            - -c
+            - |
+              source install/setup.bash && \
+              ros2 launch rosbot_xl_bringup bringup.launch.py
+          env:
+            - name: RMW_IMPLEMENTATION
+              value: rmw_fastrtps_cpp
+            - name: RMW_MICROXRCE_DDS_AGENT_IP
+              value: "127.0.0.1"
+            - name: RMW_MICROXRCE_DDS_AGENT_PORT
+              value: "8888"
+          securityContext:
+            privileged: true
+
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lidar
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lidar
+  template:
+    metadata:
+      labels:
+        app: lidar
+    spec:
+      containers:
+        - name: lidar
+          image: sampathrp/rosbot_xl_amr:1
+          command: ["/bin/bash", "-c", "source install/setup.bash && ros2 launch sllidar_ros2 view_sllidar_t1_launch.py"]
+          securityContext:
+            privileged: true
+
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: slamtoolbox
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: slamtoolbox
+  template:
+    metadata:
+      labels:
+        app: slamtoolbox
+    spec:
+      containers:
+        - name: slamtoolbox
+          image: sampathrp/rosbot_xl_amr:1
+          command: ["/bin/bash", "-c", "source install/setup.bash && ros2 launch slam_toolbox online_sync_launch.py slam_params_file:=./slam_toolbox_params.yaml"]
+
+---
+
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nav2-stack
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nav2-stack
+  template:
+    metadata:
+      labels:
+        app: nav2-stack
+    spec:
+      containers:
+        - name: nav2-stack
+          image: sampathrp/rosbot_xl_amr:1
+          command:
+            - /bin/bash
+            - -c
+            - |
+              sleep 30 && \
+              source install/setup.bash && \
+              ros2 launch nav2_bringup_custom navigation_launch.py
+          securityContext:
+            privileged: true
+
+
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: send-goal
+spec:
+  ttlSecondsAfterFinished: 30  # Optional: auto-delete after 30s
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        app: send-goal
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: send-goal
+          image: sampathrp/rosbot_xl_amr:1
+          command:
+            - /bin/bash
+            - -c
+            - |
+              sleep 60 && \
+              source install/setup.bash && \
+              ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose \
+              "{pose: {header: {frame_id: 'map'}, pose: {position: {x: 1.0, y: 1, z: 0.0}, orientation: {w: 1.0}}}}"
