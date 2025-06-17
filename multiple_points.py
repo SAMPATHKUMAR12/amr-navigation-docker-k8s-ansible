@@ -1,32 +1,40 @@
 #!/usr/bin/env python3
 
+import sys
+import time
 import rclpy
 from rclpy.node import Node
-from nav2_msgs.action import NavigateToPose
 from rclpy.action import ActionClient
+from nav2_msgs.action import NavigateToPose
 from geometry_msgs.msg import PoseStamped
 import tf2_ros
-import time
 from rclpy.duration import Duration
-from builtin_interfaces.msg import Time as TimeMsg
+
 
 class MultiPointNav(Node):
-    def __init__(self):
+    def __init__(self, goals_str):
         super().__init__('multi_point_nav')
+
         self._client = ActionClient(self, NavigateToPose, 'navigate_to_pose')
         self.tf_buffer = tf2_ros.Buffer()
         self.tf_listener = tf2_ros.TransformListener(self.tf_buffer, self)
 
-        self.goals = [
-            (2.0, 2.0, 1.0),  # (x, y, w)
-            (-2.0, -2.0, 1.0),
-            (2.0, -2.0, 1.0),
-            (-2.0, 1.0, 1.0),
-            (0.0, 0.0, 1.0)
-        ]
+        # Parse goals from string argument
+        self.goals = self.parse_goals(goals_str)
 
         # Start checking for TF availability
         self.timer = self.create_timer(1.0, self.check_tf_ready)
+
+    def parse_goals(self, goals_str):
+        goals = []
+        try:
+            for goal_str in goals_str.split(';'):
+                x_str, y_str, w_str = goal_str.split(',')
+                goals.append((float(x_str), float(y_str), float(w_str)))
+        except Exception as e:
+            self.get_logger().error(f"Failed to parse goals: {e}")
+            rclpy.shutdown()
+        return goals
 
     def check_tf_ready(self):
         try:
@@ -36,7 +44,7 @@ class MultiPointNav(Node):
             self.get_logger().info("TF available: map → base_link.")
             self.timer.cancel()  # Stop checking
             self.send_next_goal()
-        except:
+        except Exception:
             self.get_logger().info("Waiting for map → base_link transform...")
 
     def send_next_goal(self):
@@ -78,8 +86,18 @@ class MultiPointNav(Node):
 
 def main(args=None):
     rclpy.init(args=args)
-    node = MultiPointNav()
+
+    if len(sys.argv) < 2:
+        print("Usage: ros2 run <package> <node> \"x1,y1,w1;x2,y2,w2;...\"")
+        return
+
+    goals_str = sys.argv[1]
+    node = MultiPointNav(goals_str)
     rclpy.spin(node)
+    node.destroy_node()
+    rclpy.shutdown()
+
 
 if __name__ == '__main__':
     main()
+
