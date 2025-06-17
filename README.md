@@ -7,7 +7,7 @@
    Use the following script to deploy ROS 2 containers to the AMR
    
     ```bash
-    ./ssh_script_amr_deploy.sh
+    ./ssh_amr_deploy.sh "2,2,1;-2,-2,1;2,-2,1;-2,1,1;0,0,1"
     ```
 
    Launch RVIZ (via Remote Desktop) to visualize and interact with the robot’s environment
@@ -16,7 +16,7 @@
     ros2 launch nav2_bringup_custom rviz_launch.py                 
     ```
     
-3. **Clean Up Containers on the AMR**:
+2. **Clean Up Containers on the AMR**:
    This script stops and removes all running ROS 2 containers:
 
     ```bash
@@ -31,7 +31,7 @@
    Use this command to deploy ROS 2 containers to the AMR using Ansible:
    
     ```bash
-    ansible-playbook -i hosts.ini ansible_amr_deploy.yml
+    ansible-playbook -i hosts.ini ansible_amr_deploy.yml --extra-vars "goals='2,1,1;1,1,1'"
     ```
 
    Launch RVIZ (via Remote Desktop) to visualize and interact with the robot’s environment
@@ -40,7 +40,7 @@
     ros2 launch nav2_bringup_custom rviz_launch.py                
     ```
 
-3. **Clean Up Containers on the AMR**:
+2. **Clean Up Containers on the AMR**:
    
    This script stops and removes all running ROS 2 containers:
    
@@ -49,6 +49,30 @@
     ```
 ---
 
+## Kubernetes Based Deployment Approach
+
+1. **Deployment script**
+   
+   Use this command to deploy ROS 2 pods to the AMR:
+   
+    ```bash
+    ./k8s_deploy.sh
+    ```
+
+   Launch RVIZ (via Remote Desktop) to visualize and interact with the robot’s environment
+
+    ```bash
+    ros2 launch nav2_bringup_custom rviz_launch.py                
+    ```
+
+2. **Clean Up Containers on the AMR**:
+   
+   This script stops and removes all running ROS 2 pods:
+   
+    ```bash
+    ./k8s_cleanup.sh
+    ```
+---
 
 ## Manual Build and Execution on Rosbot-XL
 
