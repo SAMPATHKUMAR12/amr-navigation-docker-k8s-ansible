@@ -2,38 +2,41 @@
 - name: Deploy Docker containers on AMR
   hosts: amr
   become: false
+  vars:
+    deploy_dir: /home/husarion
+
   tasks:
-  
+
     - name: Copy docker-compose.yml to AMR
       ansible.builtin.copy:
         src: ./docker-compose.yml
-        dest: /home/husarion/docker-compose.yml
+        dest: "{{ deploy_dir }}/docker-compose.yml"
         owner: husarion
         mode: '0644'
 
-    - name: nav2_cofig file to AMR
+    - name: Copy nav2_params.yaml to AMR
       ansible.builtin.copy:
         src: ./nav2_params.yaml
-        dest: /home/husarion/nav2_params.yaml
+        dest: "{{ deploy_dir }}/nav2_params.yaml"
         owner: husarion
         mode: '0644'
 
-    - name: new_variant_nav2_cofig file to AMR
+    - name: Copy new_variant_nav2_params.yaml to AMR
       ansible.builtin.copy:
         src: ./new_variant_nav2_params.yaml
-        dest: /home/husarion/new_variant_nav2_params.yaml
+        dest: "{{ deploy_dir }}/new_variant_nav2_params.yaml"
         owner: husarion
         mode: '0644'
 
-    - name: multiple_point python file to AMR
+    - name: Copy multiple_points.py to AMR
       ansible.builtin.copy:
         src: ./multiple_points.py
-        dest: /home/husarion/multiple_points.py
+        dest: "{{ deploy_dir }}/multiple_points.py"
         owner: husarion
-        mode: '0644'
+        mode: '0755'
 
     - name: Stop all running containers
-      shell: |
+      ansible.builtin.shell: |
         CONTAINERS=$(docker ps -aq)
         if [ -n "$CONTAINERS" ]; then
           docker rm -f $CONTAINERS
@@ -44,9 +47,10 @@
     - name: Pull latest images
       ansible.builtin.shell: docker compose pull
       args:
-        chdir: /home/husarion/
+        chdir: "{{ deploy_dir }}"
 
-    - name: Start containers
-      ansible.builtin.shell: docker compose up -d
+    - name: Start containers with GOALS
+      ansible.builtin.shell: |
+        GOALS="{{ goals }}" docker compose up -d
       args:
-        chdir: /home/husarion/
+        chdir: "{{ deploy_dir }}"
