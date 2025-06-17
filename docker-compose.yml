@@ -26,20 +26,23 @@ services:
 
   nav2-stack:
     image: sampathrp/rosbot_xl_amr:1
-    command: /bin/bash -c "sleep 20 && ros2 launch nav2_bringup_custom navigation_launch.py"
+    volumes:
+      - ./new_variant_nav2_params.yaml:/home/husarion/new_variant_nav2_params.yaml
+    working_dir: /home/husarion
+    command: /bin/bash -c "sleep 20 && ros2 launch nav2_bringup_custom navigation_launch.py params_file:=/home/husarion/new_variant_nav2_params.yaml"
     depends_on:
       - rosbot-xl
       - slamtoolbox
 
-  # send-goal:
-  #   image: sampathrp/rosbot_xl_amr:1
-  #   volumes:
-  #     - ./multiple_points.py:/home/husarion/multiple_points.py
-  #   working_dir: /home/husarion
-  #   command:  python3 multiple_points.py
-  #   depends_on:
-  #     - nav2-stack
-  #     - rosbot-xl
-  #     - microros
-  #     - slamtoolbox
-  #     - lidar
+  send-goal:
+    image: sampathrp/rosbot_xl_amr:1
+    volumes:
+      - ./multiple_points.py:/home/husarion/multiple_points.py
+    working_dir: /home/husarion
+    command:  python3 multiple_points.py
+    depends_on:
+      - nav2-stack
+      - rosbot-xl
+      - microros
+      - slamtoolbox
+      - lidar
