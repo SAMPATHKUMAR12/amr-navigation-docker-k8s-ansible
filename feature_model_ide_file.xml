@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<featureModel>
+	<properties>
+		<graphics key="autolayoutconstraints" value="false"/>
+		<graphics key="legendautolayout" value="true"/>
+		<graphics key="showconstraints" value="true"/>
+		<graphics key="showshortnames" value="false"/>
+		<graphics key="layout" value="horizontal"/>
+		<graphics key="showcollapsedconstraints" value="true"/>
+		<graphics key="legendhidden" value="false"/>
+		<graphics key="layoutalgorithm" value="1"/>
+	</properties>
+	<struct>
+		<and mandatory="true" name="NavigationStack">
+		
+			<and mandatory="true" name="amcl">
+				<alt mandatory="true" name="robot_model_type">
+					<feature name="nav2_amcl::DifferentialMotionModel"/>
+					<feature name="nav2_amcl::OmniMotionModel"/>
+				</alt>
+				<and mandatory="true" name="Laser_model">
+					<alt mandatory="true" name="laser_model_type">
+						<feature name="likelihood_field"/>
+						<feature name="beam"/>
+						<feature name="likelihood_field_prob"/>
+						<feature name="mixture"/>
+					</alt>
+					<alt mandatory="true" name="max_beams">
+						<feature name="60"/>
+						<feature name="70"/>
+						<feature name="80"/>
+					</alt>
+				</and>
+				<and mandatory="true" name="Particle_filter">
+					<alt mandatory="true" name="pf_err">
+						<feature name="0.05"/>
+						<feature name="0.04"/>
+						<feature name="0.06"/>
+					</alt>
+					<alt mandatory="true" name="pf_z">
+						<feature name="0.99"/>
+						<feature name="0.97"/>
+						<feature name="0.98"/>
+					</alt>
+				</and>
+			</and>
+		
+			
+			
+			<and abstract="false" mandatory="true" name="bt_navigator">
+		    
+		      <!-- bt_loop_duration -->
+		      <alt name="bt_loop_duration" mandatory="true">
+		        <feature name="10.0"/>
+		        <feature name="11.0"/>
+		        <feature name="12.0"/>
+		      </alt>
+		
+		      <!-- default_server_timeout -->
+		      <alt name="default_server_timeout" mandatory="true">
+		        <feature name="20"/>
+		        <feature name="21"/>
+		         <feature name="22"/>
+		      </alt>
+		
+		      <!-- wait_for_service_timeout -->
+		      <alt name="wait_for_service_timeout" mandatory="true">
+		        <feature name="1000"/>
+		        <feature name="1100"/>
+		        <feature name="1200"/>
+		      </alt>
+		
+		    </and>
+		    
+		    
+		    
+		   <and abstract="false" mandatory="true" name="local_costmap">
+		    
+		      <alt name="update_frequency" mandatory="true">
+		        <feature name="5.0"/>
+		        <feature name="4.0"/>
+		        <feature name="6.0"/>
+		      </alt>
+		
+		      <alt name="resolution" mandatory="true">
+		        <feature name="0.051"/>
+		        <feature name="0.041"/>
+		         <feature name="0.061"/>
+		      </alt>
+		
+		      <alt name="robot_radius" mandatory="true">
+		        <feature name="0.22"/>
+		        <feature name="0.201"/>
+		        <feature name="0.21"/>
+		      </alt>
+		
+
+
+			 </and>
+
+
+
+		   	<and abstract="false" mandatory="true" name="behavior_server">
+		    
+		      <alt name="cycle_frequency" mandatory="true">
+		        <feature name="10.01"/>
+		        <feature name="11.01"/>
+		        <feature name="12.01"/>
+		      </alt>
+		
+		      <alt name="simulate_ahead_time" mandatory="true">
+		        <feature name="2.0"/>
+		        <feature name="2.1"/>
+		         <feature name="2.2"/>
+		      </alt>
+		
+		      <alt name="transform_tolerance" mandatory="true">
+		        <feature name="0.1"/>
+		        <feature name="0.11"/>
+		        <feature name="0.12"/>
+		      </alt>
+		
+			  <alt name="max_rotational_vel" mandatory="true">
+		        <feature name="1.01"/>
+		        <feature name="1.1"/>
+		        <feature name="1.2"/>
+		      </alt>
+			  
+
+			 
+			  <alt name="min_rotational_vel" mandatory="true">
+		        <feature name="0.41"/>
+		        <feature name="0.31"/>
+		        <feature name="0.51"/>
+		      </alt>
+		      
+		      <alt name="rotational_acc_lim" mandatory="true">
+		        <feature name="3.2"/>
+		        <feature name="3.1"/>
+		        <feature name="3.3"/>
+		      </alt>
+
+		
+			</and>		
+			
+			
+			
+			<and mandatory="true" name="planner_server">
+				<alt mandatory="true" name="expected_planner_frequency">
+					<feature name="20.0"/>
+					<feature name="19.0"/>
+					<feature name="21.0"/>
+				</alt>
+				
+			</and>
+			<and mandatory="true" name="controller_server">
+				<alt mandatory="true" name="controller_frequency">
+					<feature name="20.01"/>
+					<feature name="18.01"/>
+					<feature name="19.01"/>
+				</alt>
+	
+			</and>
+			
+			
+		</and>
+	</struct>
+</featureModel>
