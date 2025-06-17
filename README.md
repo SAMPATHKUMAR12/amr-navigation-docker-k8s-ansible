@@ -20,7 +20,7 @@
    This script stops and removes all running ROS 2 containers:
 
     ```bash
-    ./ssh_script_amr_cleanup.sh
+    ./ssh_amr_cleanup.sh
     ```
 ---
 
