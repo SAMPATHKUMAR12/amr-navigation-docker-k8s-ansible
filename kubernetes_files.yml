@@ -117,9 +117,18 @@ spec:
             - |
               sleep 30 && \
               source install/setup.bash && \
-              ros2 launch nav2_bringup_custom navigation_launch.py
+              ros2 launch nav2_bringup_custom navigation_launch.py params_file:=/home/husarion/new_variant_nav2_params.yaml
+          volumeMounts:
+            - name: nav2-config
+              mountPath: /home/husarion/new_variant_nav2_params.yaml
+              subPath: new_variant_nav2_params.yaml
           securityContext:
             privileged: true
+      volumes:
+        - name: nav2-config
+          configMap:
+            name: nav2-config
+
 
 
 ---
