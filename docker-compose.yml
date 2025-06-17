@@ -34,15 +34,17 @@ services:
       - rosbot-xl
       - slamtoolbox
 
+
   send-goal:
     image: sampathrp/rosbot_xl_amr:1
     volumes:
       - ./multiple_points.py:/home/husarion/multiple_points.py
     working_dir: /home/husarion
-    command:  python3 multiple_points.py
+    command: ["python3", "multiple_points.py", "${GOALS}"]
     depends_on:
       - nav2-stack
       - rosbot-xl
       - microros
       - slamtoolbox
       - lidar
+
