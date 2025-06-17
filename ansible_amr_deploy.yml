@@ -11,6 +11,27 @@
         owner: husarion
         mode: '0644'
 
+    - name: nav2_cofig file to AMR
+      ansible.builtin.copy:
+        src: ./nav2_params.yaml
+        dest: /home/husarion/nav2_params.yaml
+        owner: husarion
+        mode: '0644'
+
+    - name: new_variant_nav2_cofig file to AMR
+      ansible.builtin.copy:
+        src: ./new_variant_nav2_params.yaml
+        dest: /home/husarion/new_variant_nav2_params.yaml
+        owner: husarion
+        mode: '0644'
+
+    - name: multiple_point python file to AMR
+      ansible.builtin.copy:
+        src: ./multiple_points.py
+        dest: /home/husarion/multiple_points.py
+        owner: husarion
+        mode: '0644'
+
     - name: Stop all running containers
       shell: |
         CONTAINERS=$(docker ps -aq)
