@@ -1,0 +1,89 @@
+
+services:
+
+  rosbot-xl-gazebo:
+    image: sampathrp/gazebo_sim:1
+    runtime: nvidia
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    network_mode: host
+    ipc: host
+    environment:
+      - RMW_IMPLEMENTATION
+      - DISPLAY=${DISPLAY:?err}
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+    command: /bin/bash -c "source /ros2_ws/install/setup.bash && ros2 launch rosbot_xl_gazebo simulation.launch.py"
+
+
+  teleop:
+    image: sampathrp/gazebo_sim:1
+    network_mode: host
+    ipc: host
+    environment:
+      - RMW_IMPLEMENTATION
+    command: ros2 run teleop_twist_keyboard teleop_twist_keyboard 
+
+
+  slamtoolbox:
+    image: sampathrp/gazebo_sim:1
+    network_mode: host
+    ipc: host
+    volumes:
+      - ./slam_toolbox_params.yaml:/slam_toolbox_params.yaml
+    environment:
+      - RMW_IMPLEMENTATION
+    command: ros2 launch slam_toolbox online_async_launch.py slam_params_file:=./slam_toolbox_params.yaml use_sim_time:=True
+    depends_on:
+      - rosbot-xl-gazebo
+
+
+  nav2-stack:
+    image: sampathrp/gazebo_sim:1
+    network_mode: host
+    ipc: host
+    environment:
+      - RMW_IMPLEMENTATION
+    volumes:
+      - ./new_variant_nav2_params.yaml:/home/husarion/new_variant_nav2_params.yaml
+    working_dir: /home/husarion
+    command: ros2 launch nav2_bringup_custom navigation_launch.py params_file:=/home/husarion/new_variant_nav2_params.yaml use_sim_time:=true
+    depends_on:
+      - rosbot-xl-gazebo
+
+
+  rviz:
+    image: sampathrp/gazebo_sim:1
+    runtime: nvidia
+    container_name: rviz
+    network_mode: host
+    ipc: host
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ./config/rosbot.rviz:/root/.rviz2/default.rviz
+    environment:
+      - RMW_IMPLEMENTATION
+      - DISPLAY=${DISPLAY:?err}
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+    command: /bin/bash -c "source /ros2_ws/install/setup.bash && ros2 launch nav2_bringup_custom rviz_launch.py use_sim_time:=true"
+    depends_on:
+      - rosbot-xl-gazebo
+
+
+
+
+  send-goal:
+    image: sampathrp/gazebo_sim:1
+    network_mode: host
+    ipc: host
+    environment:
+      - RMW_IMPLEMENTATION
+    volumes:
+      - ./multiple_points.py:/home/husarion/multiple_points.py
+    working_dir: /home/husarion
+    command: ["/bin/bash", "-c", "sleep 10 && python3 multiple_points.py \"$GOALS\""]
+    depends_on:
+      - nav2-stack
+
+

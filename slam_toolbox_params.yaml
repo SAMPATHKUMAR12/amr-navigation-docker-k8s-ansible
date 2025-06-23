@@ -13,9 +13,9 @@ slam_toolbox:
     map_frame: map
     base_frame: base_link
     scan_topic: /scan_filtered
-    mode: localization  # mapping            
+    mode: localization        #     mapping
     
-    map_file_name: /home/sampathkumaritagi/ros_ws/my_pose_graph.posegraph
+    map_file_name: /home/sampathkumaritagi/ros_ws/map_serial.posegraph
     map_start_at_dock: true
     
 
@@ -25,8 +25,6 @@ slam_toolbox:
     map_update_interval: 1.0
     resolution: 0.05
     max_laser_range: 12.0 #for rastering images
-    min_laser_range: 0.1
-    solver_threads: 4
     minimum_time_interval: 0.05
     transform_timeout: 0.1
     tf_buffer_duration: 20.0
