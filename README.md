@@ -2,6 +2,33 @@
 
 ROS2 packages for ROSbot XL and Nav2 stack
 
+## Ansible Script Based Deployment Approach
+
+1. **Deployment script**
+   
+   Use this command to deploy ROS 2 containers to the AMR using Ansible:
+   
+    ```bash
+    ansible-playbook -i hosts.ini ansible_amr_deploy.yml --extra-vars "goals='2,1,1;1,1,1'"
+    ```
+
+   Launch RVIZ (via Remote Desktop) to visualize and interact with the robot’s environment
+
+    ```bash
+    ros2 launch nav2_bringup_custom rviz_launch.py                
+    ```
+
+2. **Clean Up Containers on the AMR**:
+   
+   This script stops and removes all running ROS 2 containers:
+   
+    ```bash
+    ansible-playbook -i hosts.ini ansible_amr_cleanup.yml
+    ```
+---
+
+
+
 ## Build and run Gazebo simulation
 
 1. **Build the package**
