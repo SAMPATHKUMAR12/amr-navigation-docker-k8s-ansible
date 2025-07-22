@@ -3,7 +3,7 @@
 ROS2 packages for ROSbot XL and Nav2 stack
 
 
-## SSH Script Based Deployment Approach
+## Automated SSH Script Based Deployment Approach
 
 1. **Deploy Containers to the AMR** :
    Use the following script to deploy ROS 2 containers to the AMR
@@ -24,7 +24,7 @@ ROS2 packages for ROSbot XL and Nav2 stack
 
 
 
-## Build and run Gazebo simulation
+## Manual Build and run Gazebo simulation
 
 1. **Build the package**
 
