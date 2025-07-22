@@ -3,6 +3,25 @@
 ROS2 packages for ROSbot XL and Nav2 stack
 
 
+## SSH Script Based Deployment Approach
+
+1. **Deploy Containers to the AMR** :
+   Use the following script to deploy ROS 2 containers to the AMR
+   
+    ```bash
+    xhost +local:docker
+    ./ssh_amr_deploy.sh "2,2,1;-2,-2,1;2,-2,1;-2,1,1;0,0,1"
+    ```
+
+    
+2. **Clean Up Containers on the AMR**:
+   This script stops and removes all running ROS 2 containers:
+
+    ```bash
+    ./ssh_amr_cleanup.sh
+    ```
+---
+
 
 
 ## Build and run Gazebo simulation
